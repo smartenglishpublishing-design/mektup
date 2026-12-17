@@ -1,0 +1,25 @@
+:root{color-scheme:light;--bg:#f6cfd4;--ink:#5a1227;--slot:#fbe7e6;--line:#b84a66;--tray:#eeb4be;--seal:#b51f3c;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2b0f19;--ink:#ffd9df;--slot:#4a1d2c;--line:#e58ba0;--tray:#3d1724}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2b0f19;--ink:#ffd9df;--slot:#4a1d2c;--line:#e58ba0;--tray:#3d1724}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Kalam,cursive;text-align:center;padding:8px;-webkit-tap-highlight-color:transparent}
+h1{font-size:1.5rem}
+#msg{min-height:2em;font-size:1.15rem;font-weight:700}
+#game{display:flex;flex-direction:column;align-items:center;gap:10px}
+#board{touch-action:manipulation;cursor:pointer;display:block}
+#tray{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--tray);border-radius:18px;padding:8px;width:min(100%,460px)}
+#tray button{background:none;border:2px solid transparent;border-radius:10px;padding:0;cursor:pointer}
+#tray button.sel{border-color:var(--seal);background:var(--slot);transform:scale(1.08)}
+#tray canvas{width:100%;display:block}
+@media(orientation:landscape){#game{flex-direction:row;justify-content:center}#tray{grid-template-columns:repeat(3,1fr);width:min(38vw,330px)}}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#win{position:fixed;inset:0;background:rgba(40,6,18,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;color:#ffd9df}
+#win.on{display:flex}
+#win img{height:min(78vh,141vw);max-width:96vw;object-fit:contain;border-radius:14px;box-shadow:0 0 60px #ff7d9c;animation:grow 1.8s cubic-bezier(.2,1.3,.4,1) both,beat 2.4s 1.8s ease-in-out infinite;position:relative;z-index:1}
+@keyframes grow{from{transform:scale(.25) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes beat{50%{transform:scale(1.025)}}
+.h{position:absolute;bottom:-50px;color:#ff6b8d;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+#again,#music{font:700 1.05rem Kalam,cursive;background:var(--seal);color:var(--on);border:0;border-radius:99px;padding:8px 24px;cursor:pointer;z-index:1}
+@media(prefers-reduced-motion:reduce){#win img,.h,.shake{animation:none}}
